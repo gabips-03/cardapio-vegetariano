@@ -3,7 +3,7 @@
 Trabalho final da disciplina **Computação 2** (UFRJ).
 Autora: Gabriela Pereira de Souza.
 
-**Aplicativo publicado:** COLE_AQUI_O_LINK_DO_STREAMLIT
+**Aplicativo publicado:** https://cardapio-vegetariano-k8wcaw5ui8mamnhndf
 
 ## Motivação
 
@@ -32,7 +32,7 @@ Acesse o link indicado no início deste documento. Não é necessário instalar 
 
 ### No computador (macOS, Linux ou Windows)
 ```bash
-git clone COLE_AQUI_O_LINK_DO_GITHUB
+git clone https://github.com/gabips-03/cardapio-vegetariano
 cd cardapio-vegetariano
 python3 -m venv venv
 source venv/bin/activate          # no Windows: venv\Scripts\activate
