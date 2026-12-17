@@ -3,7 +3,7 @@
 Trabalho final da disciplina **Computação 2** (UFRJ).
 Autora: Gabriela Pereira de Souza.
 
-**Aplicativo publicado:** https://cardapio-vegetariano-k8wcaw5ui8mamnhndf
+**Aplicativo publicado:** https://cardapio-vegetariano-k8wcaw5ui8mamnhndfoyez.streamlit.app/
 
 ## Motivação
 
