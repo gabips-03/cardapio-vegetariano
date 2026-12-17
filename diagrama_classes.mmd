@@ -1,0 +1,80 @@
+classDiagram
+    direction LR
+    class Ingrediente {
+        +nome
+        +categoria
+        +proteina_100g
+        +kcal_100g
+        +proteina(gramas)
+        +kcal(gramas)
+    }
+    class ItemReceita {
+        +ingrediente
+        +gramas
+        +proteina
+        +kcal
+    }
+    class Receita {
+        <<abstract>>
+        +META_PROTEINA
+        +nome
+        +preparo
+        +emoji
+        +minutos
+        -_itens
+        +momentos()*
+        +proteina()
+        +kcal()
+        +atinge_meta()
+        +serve_para(momento)
+    }
+    class ReceitaCafe {
+        META_PROTEINA = 15
+        +momentos()
+    }
+    class ReceitaPrincipal {
+        META_PROTEINA = 25
+        +momentos()
+    }
+    class ReceitaLanche {
+        META_PROTEINA = 8
+        +momentos()
+    }
+    class LivroDeReceitas {
+        -_receitas
+        +adicionar(receita)
+        +opcoes_para(momento)
+        +do_tipo(tipo)
+        +buscar(nome)
+        +remover(nome)
+    }
+    class Cardapio {
+        +dias
+        +momentos
+        -_refeicoes
+        +gerar(livro, dias, momentos, semente)$
+        +definir(dia, momento, receita)
+        +proteina_do_dia(dia)
+        +kcal_do_dia(dia)
+    }
+    class ListaDeCompras {
+        +pessoas
+        -_quantidades
+        +itens()
+        +por_categoria()
+        +formatar(gramas)$
+    }
+    class TIPOS_DE_RECEITA {
+        <<fábrica>>
+        tipo -> subclasse
+    }
+    TIPOS_DE_RECEITA ..> Receita : cria
+    Receita <|-- ReceitaCafe
+    Receita <|-- ReceitaPrincipal
+    Receita <|-- ReceitaLanche
+    ItemReceita --> Ingrediente
+    Receita *-- ItemReceita
+    LivroDeReceitas o-- Receita
+    Cardapio --> LivroDeReceitas : sorteia de
+    Cardapio o-- Receita
+    ListaDeCompras --> Cardapio : soma ingredientes de
